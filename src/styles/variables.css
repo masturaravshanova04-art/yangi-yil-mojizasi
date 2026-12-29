@@ -1,0 +1,18 @@
+:root {
+  --color-forest: #0F2E23;
+  --color-forest-light: #1E4D3A;
+  --color-gold: #C9A24B;
+  --color-red: #B8323A;
+  --color-snow: #F5EFE0;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', 'Inter', system-ui, sans-serif;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  --radius: 12px;
+  --transition-soft: 0.4s ease;
+}
