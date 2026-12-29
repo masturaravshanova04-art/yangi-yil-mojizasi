@@ -1,5 +1,6 @@
 import Hero from './components/home/Hero.jsx';
 import ChristmasTree from './components/tree/ChristmasTree.jsx';
+import SnowVillage from './components/village/SnowVillage.jsx';
 
 export default function App() {
   return (
@@ -9,6 +10,10 @@ export default function App() {
         <h2>Sehrli archa</h2>
         <p>O'z archangizni bezang va chiroqlarni yoqing.</p>
         <ChristmasTree />
+      </section>
+      <section id="qishloq" className="archa-section">
+        <h2>Qorli qishloq</h2>
+        <SnowVillage />
       </section>
     </>
   );
