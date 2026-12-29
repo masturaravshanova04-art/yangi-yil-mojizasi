@@ -170,3 +170,16 @@
   from { transform: translateY(0); }
   to { transform: translateY(-4px); }
 }
+
+/* Kattaroq qishloq */
+.village__stage {
+  max-width: 960px;
+}
+
+.village__svg {
+  max-width: 960px;
+}
+
+.village__house {
+  transform-box: fill-box;
+}

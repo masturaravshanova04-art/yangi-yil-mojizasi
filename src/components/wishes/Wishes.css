@@ -1,0 +1,109 @@
+.wishes {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.wish-form {
+  width: 100%;
+  max-width: 520px;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-forest-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: left;
+}
+
+.wish-form__title {
+  text-align: center;
+  font-size: 1.6rem;
+}
+
+.wish-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: 0.95rem;
+  color: var(--color-snow);
+}
+
+.wish-form__input {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: var(--radius);
+  background: var(--color-snow);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.wish-form__input:focus {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 1px;
+}
+
+.wish-form__textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.wish-form__button {
+  align-self: center;
+  padding: 0.8rem 2rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-gold);
+  color: var(--color-forest);
+  font-weight: 600;
+  transition: var(--transition-soft);
+}
+
+.wish-form__button:hover {
+  background: transparent;
+  color: var(--color-gold);
+}
+
+.wishes__empty {
+  opacity: 0.75;
+}
+
+.wish-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.wish-card {
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-snow);
+  color: var(--color-forest);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.wish-card__text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.wish-card__footer {
+  border-top: 1px solid rgba(201, 162, 75, 0.6);
+  padding-top: var(--space-sm);
+}
+
+.wish-card__name {
+  font-weight: 600;
+  color: var(--color-forest-light);
+}

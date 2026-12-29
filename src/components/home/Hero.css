@@ -1,76 +1,213 @@
 .hero {
+  position: relative;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: var(--space-xl) var(--space-md);
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-lg) var(--space-lg);
+  color: var(--color-snow);
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 75, 0.18), transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(30, 77, 58, 0.6), transparent 50%),
-    var(--color-forest);
+    linear-gradient(
+      180deg,
+      rgba(10, 30, 22, 0.35) 0%,
+      rgba(10, 30, 22, 0.55) 55%,
+      var(--color-forest) 100%
+    ),
+    url('https://wallpapers-clan.com/wp-content/uploads/2025/01/christmas-snowman-desktop-wallpaper-preview.jpg') center / cover no-repeat;
+  overflow: hidden;
+}
+
+.hero__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+}
+
+.hero__logo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--color-gold);
+}
+
+.hero__logo span {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.7rem;
+  margin-left: 4px;
+}
+
+.hero__links {
+  display: flex;
+  gap: var(--space-md);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero__links a {
+  color: var(--color-snow);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.hero__links a:hover {
+  color: var(--color-gold);
+}
+
+.hero__cta {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--color-red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero__badge {
+  margin-top: var(--space-md);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.hero__bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
 }
 
 .hero__content {
-  max-width: 720px;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-md);
 }
 
-.hero__eyebrow {
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  opacity: 0.85;
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
 }
 
-.hero__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 8vw, 5.5rem);
-  font-weight: 700;
-  line-height: 1.05;
+.hero__title-main {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  letter-spacing: -0.02em;
   color: var(--color-snow);
 }
 
-.hero__title span {
-  color: var(--color-gold);
+.hero__title-accent {
+  font-family: var(--font-display);
   font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.hero__title-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  color: var(--color-snow);
 }
 
 .hero__text {
-  max-width: 540px;
-  font-size: clamp(1rem, 2.2vw, 1.15rem);
-  color: var(--color-snow);
+  max-width: 420px;
+  font-size: 0.95rem;
   opacity: 0.85;
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
 .hero__button {
-  margin-top: var(--space-md);
-  padding: 0.9rem 2.2rem;
-  border: 1px solid var(--color-gold);
-  border-radius: var(--radius);
-  background: var(--color-gold);
+  padding: 0.8rem 1.4rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--color-snow);
   color: var(--color-forest);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition: var(--transition-soft);
 }
 
 .hero__button:hover {
-  background: transparent;
-  color: var(--color-gold);
+  transform: translateY(-2px);
 }
 
-.hero__button:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 4px;
+.hero__button--primary {
+  background: var(--color-red);
+  color: #fff;
 }
 
-@media (max-width: 600px) {
+.hero__countdown {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.hero__unit {
+  width: 72px;
+  padding: var(--space-sm) 0;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #1a1a1a;
+}
+
+.hero__unit--cream { background: #F5EFE0; }
+.hero__unit--pink { background: #E8C9C4; }
+.hero__unit--green { background: #1E4D3A; color: var(--color-snow); }
+.hero__unit--red { background: #D8413A; color: #fff; }
+
+.hero__num {
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.hero__unit-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 760px) {
   .hero {
-    padding: var(--space-lg) var(--space-md);
+    padding: 0 var(--space-md) var(--space-lg);
+  }
+
+  .hero__links {
+    display: none;
+  }
+
+  .hero__countdown {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__unit {
+    width: 64px;
   }
 }

@@ -16,3 +16,4 @@
   --radius: 12px;
   --transition-soft: 0.4s ease;
 }
+@import './variables.css';

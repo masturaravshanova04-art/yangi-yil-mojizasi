@@ -1,92 +1,197 @@
-.tree {
+.xmas {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-forest-light);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Chap: archa paneli */
+.xmas__visual {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
-  width: 100%;
-}
-
-.tree__controls {
-  display: flex;
+  justify-content: center;
   gap: var(--space-sm);
+  padding: var(--space-lg);
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(201, 162, 75, 0.18), transparent 65%),
+    #174230;
 }
 
-.tree__swatch {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-}
-
-.tree__swatch[aria-pressed='true'] {
-  border-color: var(--color-snow);
-  transform: scale(1.1);
-}
-
-.tree__svg {
+.xmas__svg {
   width: 100%;
-  max-width: 320px;
+  max-width: 280px;
   height: auto;
   cursor: crosshair;
   touch-action: none;
   user-select: none;
 }
 
-.tree__body {
-  fill: var(--color-forest-light);
-  stroke: var(--color-gold);
-  stroke-width: 1.5;
+.xmas__star {
+  fill: var(--color-gold);
 }
 
-.tree__trunk {
+.xmas__tier {
+  fill: #1E5A41;
+  stroke: var(--color-gold);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.xmas__trunk {
   fill: #5A3E2B;
 }
 
-.tree__light {
+.xmas__light {
   fill: var(--color-gold);
-  opacity: 0.2;
+  opacity: 0.25;
   transition: opacity var(--transition-soft);
 }
 
-.tree__light--on {
+.xmas__light--on {
   opacity: 1;
   animation: twinkle 2.4s ease-in-out infinite;
 }
 
-.tree__ornament {
+.xmas__ornament {
   cursor: grab;
   stroke: var(--color-gold);
   stroke-width: 1;
 }
 
-.tree__ornament:active {
+.xmas__ornament:active {
   cursor: grabbing;
 }
 
-.tree__actions {
+.xmas__caption {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  text-align: center;
+}
+
+/* O'ng: boshqaruv paneli */
+.xmas__panel {
+  padding: var(--space-lg);
   display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.xmas__eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.xmas__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--color-snow);
+}
+
+.xmas__title em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.xmas__swatches {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
 }
 
-.tree__actions button {
-  padding: 0.6rem 1.2rem;
+.xmas__swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-snow);
+  font-size: 0.85rem;
+}
+
+.xmas__swatch[aria-pressed='true'] {
+  border-color: var(--color-gold);
+  background: rgba(201, 162, 75, 0.18);
+}
+
+.xmas__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.xmas__quote {
+  padding: var(--space-md);
+  border-radius: 8px;
+  background: var(--color-snow);
+  color: var(--color-forest);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.xmas__quote-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-forest-light);
+}
+
+.xmas__quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.xmas__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.xmas__btn {
+  padding: 0.6rem 1.1rem;
   border: 1px solid var(--color-gold);
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: transparent;
   color: var(--color-gold);
+  font-size: 0.85rem;
   transition: var(--transition-soft);
 }
 
-.tree__actions button:hover {
+.xmas__btn:hover {
   background: var(--color-gold);
   color: var(--color-forest);
 }
 
-.tree__hint {
-  font-size: 0.9rem;
-  opacity: 0.75;
-  text-align: center;
-  max-width: 420px;
+.xmas__btn--gold {
+  background: var(--color-gold);
+  color: var(--color-forest);
+  font-weight: 600;
+}
+
+.xmas__btn--gold:hover {
+  background: transparent;
+  color: var(--color-gold);
+}
+
+.xmas__hint {
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
 @keyframes twinkle {
@@ -94,8 +199,15 @@
   50% { opacity: 0.35; }
 }
 
+/* Mobil: ustunlar bir-birining ostida */
+@media (max-width: 760px) {
+  .xmas {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tree__light--on {
+  .xmas__light--on {
     animation: none;
   }
 }
