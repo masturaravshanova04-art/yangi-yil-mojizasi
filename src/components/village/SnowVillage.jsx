@@ -1,83 +1,37 @@
-import { useState } from 'react';
-import { GREETINGS } from '../../data/greetings.js';
-import GreetingModal from './GreetingModal.jsx';
-import './SnowVillage.css';
+import { useMemo } from 'react';
 
-const HOUSES = [
-  { id: 1, x: 60, y: 130 },
-  { id: 2, x: 185, y: 110 },
-  { id: 3, x: 310, y: 135 },
-  { id: 4, x: 430, y: 115 },
-];
+const FLAKE_COUNT = 70;
 
-function House({ x, y, visited, onOpen }) {
-  const handleKey = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onOpen();
-    }
-  };
-
-  return (
-    <g
-      className={`village__house${visited ? ' village__house--visited' : ''}`}
-      transform={`translate(${x} ${y})`}
-      onClick={onOpen}
-      onKeyDown={handleKey}
-      role="button"
-      tabIndex={0}
-      aria-label="Uyni bosing va tabrikni oching"
-    >
-      <rect x="0" y="40" width="70" height="50" className="village__wall" />
-      <path d="M-8 42 L35 5 L78 42 Z" className="village__roof" />
-      <path d="M-8 42 L35 5 L78 42 L72 42 L35 12 L-2 42 Z" className="village__snow" />
-      <rect x="28" y="62" width="14" height="28" className="village__door" />
-      <rect x="10" y="52" width="12" height="12" className="village__window" />
-      <rect x="48" y="52" width="12" height="12" className="village__window" />
-    </g>
+export default function SnowFall() {
+  const flakes = useMemo(
+    () =>
+      Array.from({ length: FLAKE_COUNT }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        size: 3 + Math.random() * 5,
+        duration: 8 + Math.random() * 10,
+        delay: -Math.random() * 18,
+        opacity: 0.4 + Math.random() * 0.6,
+      })),
+    []
   );
-}
-
-export default function SnowVillage() {
-  const [greeting, setGreeting] = useState(null);
-  const [visited, setVisited] = useState([]);
-
-  const openHouse = (id) => {
-    const index = Math.floor(Math.random() * GREETINGS.length);
-    setGreeting(GREETINGS[index]);
-    setVisited((prev) => (prev.includes(id) ? prev : [...prev, id]));
-  };
 
   return (
-    <div className="village">
-      <svg
-        className="village__svg"
-        viewBox="0 0 540 240"
-        role="img"
-        aria-label="Qorli qishloq"
-      >
-        <path
-          d="M0 200 Q140 175 270 195 T540 190 L540 240 L0 240 Z"
-          className="village__ground"
+    <div className="snowfall" aria-hidden="true">
+      {flakes.map((f) => (
+        <span
+          key={f.id}
+          className="snowfall__flake"
+          style={{
+            left: `${f.left}%`,
+            width: f.size,
+            height: f.size,
+            opacity: f.opacity,
+            animationDuration: `${f.duration}s`,
+            animationDelay: `${f.delay}s`,
+          }}
         />
-        {HOUSES.map((h) => (
-          <House
-            key={h.id}
-            x={h.x}
-            y={h.y}
-            visited={visited.includes(h.id)}
-            onOpen={() => openHouse(h.id)}
-          />
-        ))}
-      </svg>
-
-      <p className="village__hint">
-        Uylarga bosing va bayram tabrigini oching.
-      </p>
-
-      {greeting && (
-        <GreetingModal text={greeting} onClose={() => setGreeting(null)} />
-      )}
+      ))}
     </div>
   );
 }
