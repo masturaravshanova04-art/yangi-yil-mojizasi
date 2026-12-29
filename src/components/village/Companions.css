@@ -1,0 +1,44 @@
+.companions {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.companion {
+  position: absolute;
+  bottom: 0;
+  width: 90px;
+  animation: bob 2.4s ease-in-out infinite alternate;
+}
+
+.companion svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.companion--left {
+  left: 12px;
+}
+
+.companion--right {
+  right: 12px;
+}
+
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@media (max-width: 600px) {
+  .companion {
+    width: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion {
+    animation: none;
+  }
+}
