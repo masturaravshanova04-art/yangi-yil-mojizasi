@@ -1,0 +1,101 @@
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.tree__controls {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.tree__swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.tree__swatch[aria-pressed='true'] {
+  border-color: var(--color-snow);
+  transform: scale(1.1);
+}
+
+.tree__svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.tree__body {
+  fill: var(--color-forest-light);
+  stroke: var(--color-gold);
+  stroke-width: 1.5;
+}
+
+.tree__trunk {
+  fill: #5A3E2B;
+}
+
+.tree__light {
+  fill: var(--color-gold);
+  opacity: 0.2;
+  transition: opacity var(--transition-soft);
+}
+
+.tree__light--on {
+  opacity: 1;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.tree__ornament {
+  cursor: grab;
+  stroke: var(--color-gold);
+  stroke-width: 1;
+}
+
+.tree__ornament:active {
+  cursor: grabbing;
+}
+
+.tree__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.tree__actions button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-gold);
+  transition: var(--transition-soft);
+}
+
+.tree__actions button:hover {
+  background: var(--color-gold);
+  color: var(--color-forest);
+}
+
+.tree__hint {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  text-align: center;
+  max-width: 420px;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree__light--on {
+    animation: none;
+  }
+}
